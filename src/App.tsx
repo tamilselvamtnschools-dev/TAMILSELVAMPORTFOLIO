@@ -5,7 +5,6 @@ import {
   BriefcaseBusiness,
   CheckCircle2,
   ChevronDown,
-  CircleUserRound,
   Code2,
   Download,
   ExternalLink,
@@ -35,7 +34,16 @@ const RESUME_FILENAME = 'Tamil_Selvam_Professional_Cybersecurity_Resume.pdf';
 
 type Icon = typeof ShieldCheck;
 
-const navItems = ['Home', 'About', 'Skills', 'Projects', 'Courses', 'Education', 'Achievements', 'Experience', 'Activities', 'Documents', 'Resume', 'Contact'];
+const navItems: { label: string; target: string }[] = [
+  { label: 'Home', target: 'home' },
+  { label: 'About Me', target: 'about' },
+  { label: 'Projects', target: 'projects' },
+  { label: 'Skills', target: 'skills' },
+  { label: 'Education', target: 'education' },
+  { label: 'Certificates', target: 'courses' },
+  { label: 'Resume', target: 'resume' },
+  { label: 'Contact', target: 'contact' },
+];
 
 const skillGroups: { title: string; icon: Icon; items: string[] }[] = [
   { title: 'Cybersecurity', icon: ShieldCheck, items: ['Career interest'] },
@@ -63,7 +71,7 @@ function App() {
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          {navItems.map((item, index) => <a key={item} className={index === 0 ? 'active' : ''} href={`#${item.toLowerCase()}`} onClick={() => scrollTo(item)}>{item}</a>)}
+          {navItems.map((item, index) => <a key={item.label} className={index === 0 ? 'active' : ''} href={`#${item.target}`} onClick={() => scrollTo(item.target)}>{item.label}</a>)}
         </nav>
         <button className="theme-button" aria-label="Toggle theme"><span>☼</span></button>
       </header>
@@ -71,21 +79,19 @@ function App() {
       <main>
         <section id="home" className="hero section-wrap">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> Hello, I&apos;m</div>
-            <h1>Tamil <span>Selvam</span></h1>
-            <p className="hero-role">Cybersecurity Student</p>
-            <p className="hero-intro">A curious and motivated student passionate about technology, engineering, and design. Exploring ideas, building skills, and turning creative concepts into practical solutions.</p>
+            <div className="eyebrow"><span className="eyebrow-line" /> Aspiring cybersecurity professional</div>
+            <h1>Building a Safer <span>Digital Future.</span></h1>
+            <p className="hero-role">Aspiring Cybersecurity Professional</p>
+            <p className="hero-intro">I am a student developing my knowledge of cybersecurity, networking, computer systems, and ethical hacking through continuous learning and practical projects.</p>
             <div className="hero-actions">
-              <button className="button primary" onClick={() => scrollTo('projects')}>View My Projects <ArrowUpRight size={16} /></button>
-              <a className="button outline" href={RESUME_VIEW_URL} target="_blank" rel="noreferrer"><Download size={16} /> Download Resume</a>
+              <button className="button primary" onClick={() => scrollTo('projects')}>Explore My Projects <ArrowUpRight size={16} /></button>
+              <a className="button outline" href={RESUME_VIEW_URL} target="_blank" rel="noreferrer"><FileText size={16} /> View Resume</a>
             </div>
             <div className="social-links"><a href="mailto:tamilselvamtnschools@gmail.com" aria-label="Email"><Mail size={16} /></a><a href="https://www.linkedin.com/in/tamil-selvam-37a93143b" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={16} /></a><a href="https://github.com/tamilselvamtnschools-dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={16} /></a><a href="https://www.instagram.com/itz_me_urban._.prince.12/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a></div>
           </div>
-          <div className="hero-art" aria-label="Abstract cybersecurity illustration">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="code-window"><div className="window-bar"><i /><i /><i /></div><div className="code-lines"><b>&gt; secure_future.exe</b><span>access: <em>learning_mode</em></span><span>skills: <em>growing_daily</em></span><span>status: <strong>ready_to_build</strong></span></div></div>
-            <div className="shield-illustration"><ShieldCheck size={108} strokeWidth={1.2} /></div>
-            <div className="floating-tag tag-top"><Sparkles size={14} /> Curiosity</div><div className="floating-tag tag-bottom"><CheckCircle2 size={14} /> Keep learning</div>
+          <div className="hero-photo-wrap">
+            <div className="hero-photo-frame"><img src="/image copy.png" alt="Tamil Selvam wearing a beige coat and green shirt" /></div>
+            <div className="hero-photo-accent"><ShieldCheck size={17} /> Secure by design</div>
           </div>
         </section>
 
@@ -93,7 +99,7 @@ function App() {
 
         <section id="about" className="content-section section-wrap">
           <div className="section-heading"><p className="kicker">Get to know me better</p><h2>About <span>Me</span></h2></div>
-          <div className="about-grid"><div className="profile-card"><div className="profile-avatar"><CircleUserRound size={88} /></div><h3>Tamil Selvam</h3><p>Cybersecurity Student</p><div className="profile-chip"><MapPin size={14} /> Chennai, India</div></div><div className="about-copy"><p className="lead">I&apos;m a passionate and dedicated student with a strong interest in technology, problem solving, and digital security.</p><p>I enjoy exploring new ideas, learning new skills, and building solutions for real-world challenges. My goal is to grow into a cybersecurity professional who creates safer, more thoughtful digital experiences.</p><div className="stats"><div><strong>XII</strong><span>Current class</span></div><div><strong>2</strong><span>Languages</span></div><div><strong>Chennai</strong><span>City</span></div><div><strong>Maths</strong><span>Study group</span></div></div></div><aside className="facts-card"><h3>Quick Facts</h3><p><MapPin /> Chennai, India</p><p><BookOpen /> Class XII JA2</p><p><Sparkles /> Travelling & Cooking</p><p><Globe2 /> Tamil & English</p><p><Mail /> Open for opportunities</p></aside></div>
+          <div className="about-grid"><div className="profile-card"><div className="profile-avatar"><img src="/image copy.png" alt="Tamil Selvam profile portrait" /></div><h3>Tamil Selvam</h3><p>Cybersecurity Student</p><div className="profile-chip"><MapPin size={14} /> Chennai, India</div></div><div className="about-copy"><p className="lead">I&apos;m a passionate and dedicated student with a strong interest in technology, problem solving, and digital security.</p><p>I enjoy exploring new ideas, learning new skills, and building solutions for real-world challenges. My goal is to grow into a cybersecurity professional who creates safer, more thoughtful digital experiences.</p><div className="stats"><div><strong>XII</strong><span>Current class</span></div><div><strong>2</strong><span>Languages</span></div><div><strong>Chennai</strong><span>City</span></div><div><strong>Maths</strong><span>Study group</span></div></div></div><aside className="facts-card"><h3>Quick Facts</h3><p><MapPin /> Chennai, India</p><p><BookOpen /> Class XII JA2</p><p><Sparkles /> Travelling & Cooking</p><p><Globe2 /> Tamil & English</p><p><Mail /> Open for opportunities</p></aside></div>
         </section>
 
         <section id="skills" className="content-section section-wrap soft-section"><div className="section-heading"><p className="kicker">Technologies and tools I work with</p><h2>My <span>Skills</span></h2></div><div className="skill-grid">{skillGroups.map(({ title, icon: SkillIcon, items }) => <article className="skill-card" key={title}><div className="skill-icon"><SkillIcon size={20} /></div><h3>{title}</h3><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></article>)}</div><div className="progress-panel"><div><strong>Learning progress</strong><span>Always improving, one skill at a time.</span></div><div className="progress-row"><span>Cybersecurity</span><div><i style={{ width: '72%' }} /></div><b>72%</b></div><div className="progress-row"><span>Problem solving</span><div><i style={{ width: '86%' }} /></div><b>86%</b></div><div className="progress-row"><span>Communication</span><div><i style={{ width: '68%' }} /></div><b>68%</b></div></div></section>
